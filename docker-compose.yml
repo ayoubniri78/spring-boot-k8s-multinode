@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    env_file:
+      .env.mysql
+    restart: always
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","localhost"]
+      start_period: 30s
+      timeout: 5s
+      retries: 5
+      interval: 10s
+    volumes:
+      - my_volumes_k8s:/var/lib/mysql
+    networks:
+      - my_net_k8s
+
+
+
+
+  api:
+    build: .
+    env_file:
+      .env.api
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "800:8081"
+    networks:
+      - my_net_k8s
+
+
+networks:
+  my_net_k8s:
+volumes:
+  my_volumes_k8s:

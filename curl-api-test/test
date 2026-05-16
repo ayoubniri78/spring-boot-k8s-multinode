@@ -1,0 +1,5 @@
+Post data :
+
+curl -X POST http://myapp.local/api/user \
+-H "Content-Type: application/json" \
+-d '{"name": "ayoub", "dateCreaion": "2026-05-15"}'
